@@ -1,0 +1,19 @@
+fn count_lf(path: str) -> !u64 {
+    using f = try file.open(path)
+    var buf: [4096]u8 = zero
+    var count: u64 = 0
+
+    loop {
+        let n = try file.read(f, buf[..])
+        if n == 0 { break }
+        for b in buf[..n] {
+            if b == 0x0A { count += 1 }
+        }
+    }
+    return count
+}
+
+fn main() -> !void {
+    let path = try args.get(0)
+    print(try count_lf(path))
+}

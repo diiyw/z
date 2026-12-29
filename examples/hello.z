@@ -1,0 +1,11 @@
+fn main() {
+    let name = "你好，Z"
+    for i in 0..3 {
+        print(name)
+        print(square(i))
+    }
+}
+
+fn square(n: i32) -> i32 {
+    return n * n
+}

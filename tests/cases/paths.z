@@ -1,0 +1,9 @@
+fn main() {
+    let flag = true
+    scan()
+    report()
+}
+fn scan() { var b: [64]u8 = zero; nested() }
+fn nested() { var pad: [17]u8 = zero }
+fn report() { var r: [80]u8 = zero }
+fn unused() { var data: [10000]u8 = zero }

@@ -1,0 +1,16 @@
+fn fill(s: mut []u8) {
+    for i in 0..s.len { s[i] = u8(i) + 65 }
+}
+fn main() {
+    var bytes: [8]u8 = zero
+    fill(bytes[1..5])
+    print(bytes[1..5])
+    let min: i8 = -128
+    print(i64(min) * 2 + 4)
+    print(true || (1 / 0 == 1))
+    print(false || (bytes[1] == 65 && bytes[2] == 66))
+    var i = 0
+    while i < 4 { i += 1 }
+    print(i)
+    print(u64(18446744073709551615))
+}

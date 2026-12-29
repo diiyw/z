@@ -1,0 +1,18 @@
+declare ptr @z_enter(ptr, i64)
+declare void @z_leave(ptr, ptr)
+declare i32 @z_failed(ptr)
+declare void @z_fail(ptr, ptr)
+declare void @z_panic(ptr, i64) noreturn
+declare void @z_release(ptr, ptr)
+declare void @z_open(ptr, ptr, ptr)
+declare i64 @z_read(ptr, ptr, ptr, i64)
+declare void @z_alloc(ptr, ptr, i64, i32)
+declare ptr @z_data(ptr)
+declare i64 @z_size(ptr)
+declare ptr @z_arg(ptr, i64)
+declare i64 @strlen(ptr)
+declare void @z_print_int(i64, i32)
+declare void @z_print_bool(i32)
+declare void @z_print_bytes(ptr, i64)
+declare void @llvm.memset.p0.i64(ptr, i8, i64, i1 immarg)
+

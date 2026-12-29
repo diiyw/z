@@ -1,0 +1,9 @@
+fn main() -> !void {
+    for i in 0..5 {
+        using buf = try mem.alloc(4096)
+        if i == 0 { continue }
+        print(mem.bytes(buf).len)
+    }
+    using outer = try mem.temp(8)
+    using huge = try mem.temp(18446744073709551615)
+}

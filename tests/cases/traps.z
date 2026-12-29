@@ -1,0 +1,10 @@
+fn main() -> !void {
+    let s = try args.get(0)
+    var a: [1]u8 = zero
+    if s.len == 1 { print(a[1]) }
+    if s.len == 2 { print(a[1..0]) }
+    if s.len == 3 { print(i8(127)+1) }
+    if s.len == 4 { print(i32(-2147483648) / -1) }
+    if s.len == 5 { print(u8(s.len + 256)) }
+    print(1 / 0)
+}

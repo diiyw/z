@@ -1,0 +1,9 @@
+fn child() -> !i32 {
+    using t = try mem.temp(20)
+    using d = try mem.alloc(2)
+    fail BadInput
+}
+fn main() -> !void {
+    using t = try mem.temp(8)
+    print(try child())
+}

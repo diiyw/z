@@ -1,0 +1,17 @@
+struct Point {
+    x: i32
+    y: i32
+}
+
+fn offset(p: Point, dx: i32) -> Point {
+    return Point { x: p.x + dx, y: p.y }
+}
+
+fn main() {
+    let origin = Point { x: 10, y: 20 }
+    var moved = offset(origin, 3)
+    moved.y += 1
+    print(origin.x)
+    print(moved.x)
+    print(moved.y)
+}

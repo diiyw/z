@@ -1,0 +1,21 @@
+fn inspect(b: Buffer) -> u8 {
+    let alias = b
+    let bytes = mem.bytes(alias)
+    let old = bytes[0]
+    bytes[0] = 23
+    return old
+}
+fn main() -> !void {
+    using top = try mem.temp(1)
+    var total: u64 = 0
+    for i in 0..100 {
+        using outer = try mem.temp(3)
+        using sys = try mem.alloc(1)
+        total += u64(inspect(outer))
+        total += u64(inspect(sys))
+        if i < 50 { continue }
+        if i == 75 { break }
+        total += 1
+    }
+    print(total)
+}

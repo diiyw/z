@@ -1,0 +1,16 @@
+struct P { x: u8, y: i64 }
+struct Rect { p: P, size: u16 }
+fn shift(r: Rect) -> Rect {
+    var next = r
+    next.p.y += 1
+    return next
+}
+fn main(){
+    let a = Rect { size: 3, p: P { y: -4, x: 1 } }
+    let b = shift(a)
+    print(a.p.y)
+    print(b.p.y)
+    print(b.p.x)
+    print(b.size)
+    print("中文".len)
+}

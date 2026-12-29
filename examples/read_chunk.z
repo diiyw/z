@@ -1,0 +1,19 @@
+fn read_chunk(path: str, size: usize) -> !u64 {
+    if size == 0 { fail InvalidSize }
+    using f = try file.open(path)
+    using block = try mem.temp(size)
+    let data = mem.bytes(block)
+    let n = try file.read(f, data)
+    return checksum(data[..n])
+}
+
+fn checksum(data: []u8) -> u64 {
+    var sum: u64 = 0
+    for b in data { sum += u64(b) }
+    return sum
+}
+
+fn main() -> !void {
+    let path = try args.get(0)
+    print(try read_chunk(path, 4096))
+}
